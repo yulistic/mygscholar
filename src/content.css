@@ -1,0 +1,39 @@
+/* Everything is scoped under html.gsf-on so turning the extension off restores Scholar's layout. */
+html.gsf-on tr.gsf-row td.gsc_a_t {
+  position: relative;
+  padding-left: 10.5em;
+}
+html.gsf-on tr.gsf-row td.gsc_a_t > div.gs_gray {
+  display: none;
+}
+html:not(.gsf-on) .gsf {
+  display: none;
+}
+.gsf-venue {
+  position: absolute;
+  left: 8px;
+  width: 9.5em;
+  font-weight: bold;
+  /* Journal abbreviations can be long: wrap, up to the three lines a row has. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.gsf-authors {
+  color: #444;
+  margin-top: 2px;
+}
+.gsf-fullvenue {
+  color: #777;
+  font-size: 12px;
+}
+html[data-gsf-hl='bold'] .gsf-me,
+html[data-gsf-hl='both'] .gsf-me {
+  font-weight: bold;
+  color: #111;
+}
+html[data-gsf-hl='underline'] .gsf-me,
+html[data-gsf-hl='both'] .gsf-me {
+  text-decoration: underline;
+}

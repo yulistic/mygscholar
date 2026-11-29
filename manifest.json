@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Scholar Profile Formatter",
+  "version": "0.2.3",
+  "description": "Reformats the paper list on Google Scholar profile pages: \"VENUE YEAR  Title\" with the author line below and the profile owner highlighted.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scholar.google.com/citations*",
+        "https://scholar.google.co.kr/citations*"
+      ],
+      "js": ["src/venues.js", "src/lib.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Scholar Profile Formatter",
+    "default_popup": "src/options.html"
+  },
+  "options_ui": { "page": "src/options.html", "open_in_tab": false }
+}

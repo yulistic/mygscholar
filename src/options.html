@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Scholar Profile Formatter</title>
+    <style>
+      body { font: 13px/1.5 system-ui, sans-serif; width: 360px; margin: 14px; color: #222; }
+      h1 { font-size: 15px; margin: 0 0 10px; }
+      label { display: block; margin: 10px 0 3px; font-weight: 600; }
+      label.inline { font-weight: 400; display: flex; gap: 6px; align-items: center; }
+      select, textarea, input[type='text'] { width: 100%; box-sizing: border-box; font: inherit; padding: 4px; }
+      textarea { height: 84px; font-family: ui-monospace, monospace; font-size: 12px; }
+      p.hint { margin: 3px 0 0; color: #666; font-size: 12px; }
+      #status { color: #0a7a2f; height: 1.2em; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Scholar Profile Formatter</h1>
+    <label class="inline"><input type="checkbox" id="enabled" /> Reformat profile paper lists</label>
+
+    <label for="highlight">Highlight the profile owner</label>
+    <select id="highlight">
+      <option value="bold">Bold</option>
+      <option value="underline">Underline</option>
+      <option value="both">Bold + underline</option>
+    </select>
+
+    <label for="fetch">Load each paper's detail page</label>
+    <select id="fetch">
+      <option value="all">For every paper (full author names)</option>
+      <option value="truncated">Only when the list cuts authors or venue</option>
+      <option value="off">Never</option>
+    </select>
+    <p class="hint">Loaded as rows come near the viewport, six at a time; results are cached for 30 days.</p>
+
+    <label for="aliases">Other spellings of the owner's name</label>
+    <input type="text" id="aliases" placeholder="e.g. Jong-Yul Kim, J. Y. Kim" />
+
+    <label for="customRules">Venue short names</label>
+    <textarea id="customRules" placeholder="NAME = regex, one per line&#10;ATC = usenix annual technical&#10;DaMoN = data management on new hardware"></textarea>
+    <p class="hint">Checked before the built-in rules. Matched against the venue text, case-insensitive.</p>
+
+    <div id="status"></div>
+    <script src="lib.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
