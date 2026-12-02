@@ -1,23 +1,45 @@
 {
   "manifest_version": 3,
-  "name": "Scholar Profile Formatter",
-  "version": "0.2.3",
-  "description": "Reformats the paper list on Google Scholar profile pages: \"VENUE YEAR  Title\" with the author line below and the profile owner highlighted.",
-  "permissions": ["storage"],
+  "name": "Tidy Scholar: Venue-First View for Google Scholar",
+  "short_name": "Tidy Scholar",
+  "version": "0.3.0",
+  "description": "Tidies Google Scholar profile paper lists: venue acronym and year first, full author names with the profile owner highlighted.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
       "matches": [
         "https://scholar.google.com/citations*",
         "https://scholar.google.co.kr/citations*"
       ],
-      "js": ["src/venues.js", "src/lib.js", "src/content.js"],
-      "css": ["src/content.css"],
+      "js": [
+        "src/venues.js",
+        "src/lib.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
       "run_at": "document_idle"
     }
   ],
   "action": {
-    "default_title": "Scholar Profile Formatter",
-    "default_popup": "src/options.html"
+    "default_title": "Tidy Scholar",
+    "default_popup": "src/options.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
-  "options_ui": { "page": "src/options.html", "open_in_tab": false }
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": false
+  }
 }

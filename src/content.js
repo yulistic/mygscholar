@@ -8,7 +8,11 @@
   if (!G || !tbody || !nameEl) return;
 
   const CACHE_TTL = 30 * 24 * 3600 * 1000;
-  const WORKERS = 6; // concurrent detail-page requests
+  const WORKERS = 3; // concurrent detail-page requests
+  const GAP = 100; // ms a worker waits before its next request
+  // After Scholar refuses a request ("unusual traffic"), make no requests for this long,
+  // across page loads and tabs. Asking again right away only extends the block.
+  const BACKOFF = 6 * 3600 * 1000;
   const root = document.documentElement;
   const details = new Map(); // citation id -> { authors, venue, t }
   const queue = [];
@@ -17,7 +21,7 @@
   let owners = [];
   let customRules = [];
   let active = 0;
-  let blocked = false; // set when Scholar stops answering; no more requests on this page load
+  let blocked = false; // set when Scholar stops answering, or while a backoff is in effect
 
   // False once the extension has been reloaded or removed while this page stayed open.
   // The old script can no longer reach chrome.*; it stops quietly until the page is reloaded.
@@ -95,7 +99,7 @@
     return G.pickDetails(fields);
   }
 
-  // A few requests at a time: a profile page shows 20 rows, so they fill in within a few seconds.
+  // A few requests at a time with a short pause between them: Scholar blocks bursts.
   // Scholar has no way to get these details for a whole list in one request.
   async function work(job) {
     try {
@@ -105,8 +109,12 @@
       if (job.tr.isConnected) render(job.tr);
     } catch (e) {
       blocked = true;
-      if (alive()) console.warn('[Scholar Profile Formatter] stopped loading paper details:', e.message);
+      if (alive()) {
+        chrome.storage.local.set({ blockedUntil: Date.now() + BACKOFF });
+        console.warn('[Tidy Scholar] stopped loading paper details for 6 hours:', e.message);
+      }
     }
+    await new Promise((r) => setTimeout(r, GAP));
   }
 
   function pump() {
@@ -175,7 +183,8 @@
     setup(allRows());
   });
 
-  chrome.storage.sync.get(G.DEFAULT_OPTIONS).then((o) => {
+  Promise.all([chrome.storage.sync.get(G.DEFAULT_OPTIONS), chrome.storage.local.get('blockedUntil')]).then(([o, b]) => {
+    blocked = (b.blockedUntil || 0) > Date.now();
     applyOptions(o);
     setup(allRows());
   });
